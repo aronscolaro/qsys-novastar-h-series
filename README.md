@@ -155,3 +155,7 @@ The simulator validates strict payloads and provides 16:9, ultrawide, and vertic
 - Q-SYS Plugin API: https://help.qsys.com/DeveloperHelp/Content/Standards_Definitions/Reserved_Functions.htm
 - Q-SYS EzSVG: https://help.qsys.com/Content/Control_Scripting/Using_Lua_in_Q-Sys/EzSVG.htm
 - NovaStar H-Series OpenAPI: https://openapi.novastar.tech/en/h/
+
+## License
+
+This project is licensed under the [GNU General Public License v3.0 only](LICENSE). See [NOTICE](NOTICE) for development attribution. When redistributing a version, preserve the notices and provide its corresponding source under GPLv3.
