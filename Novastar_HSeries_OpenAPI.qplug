@@ -1,9 +1,11 @@
+-- Developed by Aron Scolaro
+-- SPDX-License-Identifier: GPL-3.0-only
 -- NovaStar H-Series OpenAPI controller for Q-SYS 10.2+
 
 PluginInfo = {
   Name = "Video~NovaStar~H-Series OpenAPI",
-  Version = "2.0.2",
-  BuildVersion = "2.0.2.0",
+  Version = "2.0.3",
+  BuildVersion = "2.0.3.0",
   Id = "2a695b3a-91ca-4266-b557-5aeed83df03a",
   Author = "Aron Scolaro / Jota Soares - Support: Nova_XD Technology Experience and AVXP Experience",
   Description = "Controls NovaStar H-Series video wall processors through the official unencrypted OpenAPI.",
@@ -617,6 +619,8 @@ function GetControlLayout(props)
   V1Led(layout, "Connected", 632, 20)
   V1Text(layout, "Status", 658, 16, 180, 24, true)
   AddBranding(graphics, page.kind == "setup")
+  V1Label(graphics, "Developed by Aron Scolaro  ·  GPLv3", 354, 10, 260, 20, "Right")
+  V1Label(graphics, "Co-developer: Jota Soares", 354, 32, 260, 20, "Right")
 
   if page.kind == "setup" then
     Group(graphics, "Connection", 16, 62, 868, 146)
@@ -2659,6 +2663,7 @@ if Controls then
   end
 
   function AdjustGeometry(control, delta, minimum)
+    if not RequireLayer() then return end
     local value = ValueAsInteger(control, minimum or 0) + delta
     if minimum ~= nil then value = math.max(minimum, value) end
     NovaState.suppressEvents = true
@@ -3504,6 +3509,11 @@ if Controls then
       "LayerFreeze", "LayerFullScreen", "LayerCenterNative", "LayerPreviewColor", "ResetLayerPreviewColor" }) do
       WControl(name, workspaceIndex).IsDisabled = layer == nil
     end
+    for _, field in ipairs({ "LayerX", "LayerY", "LayerWidth", "LayerHeight" }) do
+      for _, suffix in ipairs({ "", "Minus", "Plus" }) do
+        WControl(field .. suffix, workspaceIndex).IsDisabled = layer == nil
+      end
+    end
     WControl("AddLayer", workspaceIndex).IsDisabled = not (screen and screen.geometryKnown and inputUsable)
     WControl("SwitchInput", workspaceIndex).IsDisabled = not (layer and inputUsable)
     WControl("CanvasBackgroundColor", workspaceIndex).IsDisabled = screen == nil
@@ -3599,6 +3609,11 @@ if Controls then
         WControl("LayerY", workspaceIndex).Value = screen.originY or 0
         WControl("LayerWidth", workspaceIndex).Value = math.max(1, screen.width)
         WControl("LayerHeight", workspaceIndex).Value = math.max(1, screen.height)
+      else
+        WControl("LayerX", workspaceIndex).Value = 0
+        WControl("LayerY", workspaceIndex).Value = 0
+        WControl("LayerWidth", workspaceIndex).Value = 1
+        WControl("LayerHeight", workspaceIndex).Value = 1
       end
     else
       local pending = NovaState.geometryPending[GeometryKey(selected.screenId, selected.layerId)]
@@ -4054,7 +4069,10 @@ if Controls then
     workspaceIndex = workspaceIndex or 1
     if NovaState.suppressEvents then return end
     local layer = RequireLayer(workspaceIndex)
-    if not layer then return end
+    if not layer then
+      UpdateSelectedLayerControls(workspaceIndex)
+      return
+    end
     if not bypassAspect then ApplyAspectLock(workspaceIndex, changedAxis) end
     local geometry = LayerGeometry(workspaceIndex)
     local workspace = EnsureWorkspaceState(workspaceIndex)
@@ -4105,6 +4123,7 @@ if Controls then
     if type(workspaceIndex) ~= "number" then
       changedAxis, minimum, delta, control, workspaceIndex = minimum, delta, control, workspaceIndex, 1
     end
+    if not RequireLayer(workspaceIndex) then return end
     local value = ValueAsInteger(control, minimum or 0) + delta
     if minimum ~= nil then value = math.max(minimum, value) end
     NovaState.suppressEvents = true

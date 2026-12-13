@@ -1,9 +1,18 @@
 # NovaStar H-Series OpenAPI for Q-SYS
 
-Q-SYS plugin `2.0.2` for controlling NovaStar H-Series processors through the official HTTP OpenAPI.
+<!-- current-main-package -->
+**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 2.0.3
+
+[Download the current Q-SYS package](https://github.com/aronscolaro/qsys-novastar-h-series/raw/refs/heads/main/downloads/qsys-novastar-h-series.zip) · [SHA-256](downloads/SHA256SUMS.txt)
+
+Install the files in `Plugins/`. The archive includes the corresponding editable code in `Source/`. Install only one format for each plugin ID.
+
+Geometry controls require a selected layer. A nudge or a direct control-pin edit with no target cannot create a geometry draft or change a different workspace.
+
+Q-SYS plugin `2.0.3` for controlling NovaStar H-Series processors through the official HTTP OpenAPI.
 The component requires Q-SYS Designer/Core `10.2+` and uses HTTP port `8000` by default.
 
-Developed by **Aron Scolaro** and **Jota Soares**, with support from
+Co-developed with **Jota Soares**, with support from
 **Nova_XD Technology Experience** and **AVXP Experience**.
 
 ## Compatibility
@@ -18,7 +27,7 @@ UDP, DES, Secret Key, IPC, mosaic, playlist, and crop support are not included i
 
 ## Installation
 
-Download the `.qplugx` from [Releases](https://github.com/aronscolaro/qsys-novastar-h-series/releases/download/v2.0.2/Novastar_HSeries_OpenAPI.qplugx) and copy it into the Q-SYS Designer plugins directory. `Novastar_HSeries_OpenAPI.qplug` is the editable source file. Restart Designer and enter your processor address and OpenAPI Project ID on Setup.
+Extract the .qplugx from the Plugins folder in the package above and copy it into the Q-SYS Designer plugins directory. `Novastar_HSeries_OpenAPI.qplug` is the editable source file. Restart Designer and enter your processor address and OpenAPI Project ID on Setup.
 
 To generate a `.qplugx` package from the same source, run the manual **Package Q-SYS plugin** workflow or use `tools/Build-Qplugx.ps1` on Windows. Install one format per Plugin ID.
 
