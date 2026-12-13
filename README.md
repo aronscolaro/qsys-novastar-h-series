@@ -1,22 +1,41 @@
 # NovaStar H-Series OpenAPI for Q-SYS
 
-<!-- current-main-package -->
-**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 2.0.4
+![Version 2.0.4](docs/badges/version.svg) ![Q-SYS Designer 10.5.1 F6](docs/badges/designer.svg) [![License GPLv3](docs/badges/license.svg)](LICENSE)
 
-[Download the current Q-SYS package](https://github.com/aronscolaro/qsys-novastar-h-series/raw/refs/heads/main/downloads/qsys-novastar-h-series.zip) · [SHA-256](downloads/SHA256SUMS.txt)
+Control NovaStar H-Series screens, layers, input assignments and presets through the HTTP OpenAPI. Keep each screen in its own workspace.
 
-The panel layout assigns distinct drawing positions to stacked graphics so that repeated labels and groups stay visible in Designer 10.5.1.
+[![Download Q-SYS ZIP](docs/badges/download.svg)](https://github.com/aronscolaro/qsys-novastar-h-series/raw/refs/heads/main/downloads/qsys-novastar-h-series.zip)　[SHA-256](downloads/SHA256SUMS.txt)　·　**Developed by Aron Scolaro**　·　[aronscolaro.com](https://aronscolaro.com)
 
-Install the files in `Plugins/`. The archive includes the corresponding editable code in `Source/`. Install only one format for each plugin ID.
+![H-Series OpenAPI connection and inventory in a disconnected test project](docs/images/novastar-h-01-setup.png)
 
-Geometry controls require a selected layer. A nudge or a direct control-pin edit with no target cannot create a geometry draft or change a different workspace.
+Setup shows the connection and inventory before a processor is connected. The loopback address is an example.
 
-Q-SYS plugin `2.0.4` for controlling NovaStar H-Series processors through the official HTTP OpenAPI.
+Enter the project ID and processor address, then refresh the inventory. Choose a screen and a layer before editing position or size.
+
+Extract the ZIP and install **Plugins/Novastar_HSeries_OpenAPI.qplugx**. Keep one installed copy per plugin ID.
+
+## Panels and properties
+
+Captured in Q-SYS Designer 10.5.1 on Windows in local emulation (F6).
+
+<details>
+<summary>Workspaces and polling</summary>
+
+![H-Series properties showing two workspaces and HTTP polling](docs/images/novastar-h-properties.png)
+
+</details>
+
+<details>
+<summary>Layer geometry detail</summary>
+
+![Example geometry fields for position, size, step and flip with no live feedback](docs/images/novastar-h-02-geometry.png)
+
+</details>
+
 The component requires Q-SYS Designer/Core `10.2+` and uses HTTP port `8000` by default.
 
 Co-developed with **Jota Soares**, with support from
 **Nova_XD Technology Experience** and **AVXP Experience**.
-
 ## Compatibility
 
 - NovaStar H2, H5, H9, and other H-Series models using the same OpenAPI.
