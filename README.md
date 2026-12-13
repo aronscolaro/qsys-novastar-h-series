@@ -1,15 +1,17 @@
 # NovaStar H-Series OpenAPI for Q-SYS
 
 <!-- current-main-package -->
-**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 2.0.3
+**Developed by Aron Scolaro** · [GPLv3](LICENSE) · Version 2.0.4
 
 [Download the current Q-SYS package](https://github.com/aronscolaro/qsys-novastar-h-series/raw/refs/heads/main/downloads/qsys-novastar-h-series.zip) · [SHA-256](downloads/SHA256SUMS.txt)
+
+The panel layout assigns distinct drawing positions to stacked graphics so that repeated labels and groups stay visible in Designer 10.5.1.
 
 Install the files in `Plugins/`. The archive includes the corresponding editable code in `Source/`. Install only one format for each plugin ID.
 
 Geometry controls require a selected layer. A nudge or a direct control-pin edit with no target cannot create a geometry draft or change a different workspace.
 
-Q-SYS plugin `2.0.3` for controlling NovaStar H-Series processors through the official HTTP OpenAPI.
+Q-SYS plugin `2.0.4` for controlling NovaStar H-Series processors through the official HTTP OpenAPI.
 The component requires Q-SYS Designer/Core `10.2+` and uses HTTP port `8000` by default.
 
 Co-developed with **Jota Soares**, with support from

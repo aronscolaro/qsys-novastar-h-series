@@ -4,8 +4,8 @@
 
 PluginInfo = {
   Name = "Video~NovaStar~H-Series OpenAPI",
-  Version = "2.0.3",
-  BuildVersion = "2.0.3.0",
+  Version = "2.0.4",
+  BuildVersion = "2.0.4.0",
   Id = "2a695b3a-91ca-4266-b557-5aeed83df03a",
   Author = "Aron Scolaro / Jota Soares - Support: Nova_XD Technology Experience and AVXP Experience",
   Description = "Controls NovaStar H-Series video wall processors through the official unencrypted OpenAPI.",
@@ -278,6 +278,21 @@ function GetControls(props)
   AddControl(ctrls, { Name = "DiagnosticSnapshot", ControlType = "Text", UserPin = true, PinStyle = "Output" })
 
   return ctrls
+end
+
+-- Keep background groups below text and logos, with a distinct drawing
+-- position for every graphic. Designer can hide repeated nonzero positions.
+local function OrderGraphics(graphics)
+  local indices = {}
+  for i = 1, #graphics do indices[i] = i end
+  table.sort(indices, function(a, b)
+    local x, y = graphics[a].ZOrder or 0, graphics[b].ZOrder or 0
+    if x == y then return a < b end
+    return x < y
+  end)
+  for i, index in ipairs(indices) do
+    graphics[index].ZOrder = i - #indices - 1
+  end
 end
 
 local function Graphic(graphics, definition)
@@ -573,9 +588,7 @@ function GetControlLayoutLegacy(props)
       })
     end
   end
-  for _, definition in ipairs(graphics) do
-    if definition.ZOrder == nil then definition.ZOrder = 0 end
-  end
+  OrderGraphics(graphics)
 
   return layout, graphics
 end
@@ -902,9 +915,7 @@ function GetControlLayout(props)
       })
     end
   end
-  for _, definition in ipairs(graphics) do
-    if definition.ZOrder == nil then definition.ZOrder = 0 end
-  end
+  OrderGraphics(graphics)
   return layout, graphics
 end
 

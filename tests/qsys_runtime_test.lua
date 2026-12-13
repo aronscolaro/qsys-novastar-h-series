@@ -103,7 +103,7 @@ local function capture(action)
   return NovaState.inFlight.endpoint, NovaState.inFlight.body, NovaState.inFlight
 end
 
-assert(PluginInfo.Version == "2.0.3", "Wrong runtime version")
+assert(PluginInfo.Version == "2.0.4", "Wrong runtime version")
 for w = 1, 3 do
   UpdateSelectedLayerControls(w)
   for _, axis in ipairs({ "LayerX", "LayerY", "LayerWidth", "LayerHeight" }) do
@@ -355,4 +355,4 @@ assert(#snapshot.workspaces == 3 and snapshot.inputs[1].width == 1920,
   "Workspace/input detail diagnostics are incomplete")
 assert(not Controls.DiagnosticSnapshot.String:find("test%-project"), "Diagnostics exposed credentials")
 
-print("Q-SYS 2.0.3 workspace runtime tests: OK")
+print("Q-SYS 2.0.4 workspace runtime tests: OK")

@@ -18,7 +18,7 @@ local function controlsFor(props)
   return controls
 end
 
-assert(PluginInfo.Version == "2.0.3", "Unexpected plugin version")
+assert(PluginInfo.Version == "2.0.4", "Unexpected plugin version")
 assert(PluginInfo.Id == "2a695b3a-91ca-4266-b557-5aeed83df03a", "Unexpected Plugin ID")
 assert(PluginInfo.Author:find("Aron Scolaro", 1, true)
   and PluginInfo.Author:find("Jota Soares", 1, true)
@@ -79,9 +79,11 @@ for _, count in ipairs({ 1, 3, 8 }) do
       end
     end
     local logoCount = 0
-    local graphicText = {}
+    local graphicText, positions = {}, {}
     for _, item in ipairs(graphics) do
       assert(type(item.ZOrder) == "number", "Graphic has no ZOrder")
+      assert(not positions[item.ZOrder], "duplicate graphic order on " .. page.name)
+      positions[item.ZOrder] = true
       if item.Type == "Image" then logoCount = logoCount + 1 end
       if type(item.Text) == "string" then graphicText[#graphicText + 1] = item.Text end
     end
@@ -124,4 +126,4 @@ local rectified = RectifyProperties(properties(3))
 assert(rectified["Screen 3 Tab Name"].IsHidden == false and rectified["Screen 4 Tab Name"].IsHidden == true,
   "Workspace tab properties were not hidden correctly")
 
-print("Q-SYS 2.0.3 dynamic design-time structure: OK")
+print("Q-SYS 2.0.4 dynamic design-time structure: OK")
